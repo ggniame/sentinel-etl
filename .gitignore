@@ -1,0 +1,17 @@
+# Environment & Secrets
+.env
+
+# Raw & Quarantined Data Files 
+data/raw/*
+data/quarantine/*
+!data/raw/.gitkeep
+!data/quarantine/.gitkeep
+
+# Python & IDE Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.vscode/
+.idea/
