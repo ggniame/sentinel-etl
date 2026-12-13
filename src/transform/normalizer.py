@@ -55,14 +55,15 @@ def normalize_region(place_raw: Optional[str], latitude: Optional[float]) -> tup
     # Strip leading distance offsets like "14 km NW of "
     cleaned = re.sub(r"^\d+(\.\d+)?\s*km\s+[NSEW]{1,3}\s+of\s+", "", cleaned, flags=re.IGNORECASE)
 
-    # Extract trailing state/country segment after comma if present (e.g., "Malibu, CA" -> "CA")
     if "," in cleaned:
         region_name = cleaned.split(",")[-1].strip()
     elif "(" in cleaned and ")" in cleaned:
-        # Extract cloud region from titles like "Amazon EC2 (N. Virginia)"
         region_name = cleaned.split("(")[-1].split(")")[0].strip()
+    elif latitude is None:
+        region_name = "Global Cloud"
     else:
         region_name = cleaned[:80]
+
 
     region_code = re.sub(r"[^A-Z0-9_]", "_", region_name.upper()).strip("_")[:50] or "UNKNOWN"
     return (region_code, region_name[:200], lat_band)
